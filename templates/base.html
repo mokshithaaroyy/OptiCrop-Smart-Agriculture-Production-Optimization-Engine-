@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}OptiCrop{% endblock %}</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div class="furrow-band"></div>
+  <nav class="navbar-optic">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a class="brand" href="{{ url_for('home') }}"><span class="leaf">&#8226;</span> OptiCrop</a>
+      <div class="nav-links">
+        <a href="{{ url_for('home') }}">Recommend</a>
+        <a href="{{ url_for('about') }}">About</a>
+      </div>
+    </div>
+  </nav>
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer-optic">
+    <div class="container">
+      Smart Agricultural Production Optimization Engine &mdash; built for research, planning &amp; field use.
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

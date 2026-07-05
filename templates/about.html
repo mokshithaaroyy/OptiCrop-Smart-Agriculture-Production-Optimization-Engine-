@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}About OptiCrop{% endblock %}
+
+{% block content %}
+<div class="hero pb-2">
+  <div class="container">
+    <div class="eyebrow">About the Project</div>
+    <h1>OptiCrop: Smart Agricultural<br>Production Optimization Engine</h1>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="report-card">
+        <div class="report-card__header">
+          <span class="title">Project Overview</span>
+          <span class="tag">ML + FLASK</span>
+        </div>
+        <div class="report-card__body">
+          <p>OptiCrop integrates key soil and environmental factors &mdash; Nitrogen (N), Phosphorous (P), Potassium (K), temperature, humidity, pH, and rainfall &mdash; to recommend the crop best suited to a given field's conditions.</p>
+          <p>The system is intended for three groups of users:</p>
+          <ul>
+            <li><strong>Farmers</strong> seeking the most suitable crop for their land's current soil and climate readings.</li>
+            <li><strong>Agronomy researchers</strong> assessing crop-environment compatibility and suitability.</li>
+            <li><strong>Policymakers &amp; agribusinesses</strong> studying crop-environment patterns for sustainable planning.</li>
+          </ul>
+          <p>Under the hood, four supervised algorithms &mdash; K-Nearest Neighbors, Logistic Regression, Decision Tree, and Random Forest &mdash; were trained and compared on a dataset of 2,200 samples across 22 crops. K-Means clustering was also run as an unsupervised exploration of crop-environment groupings. The best-performing model (Random Forest, ~99.5% test accuracy) was serialized with Pickle and deployed behind this Flask interface.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="reference-panel">
+        <h3>Tech Stack</h3>
+        <ul>
+          <li><span>Backend</span><span class="range">Flask</span></li>
+          <li><span>ML</span><span class="range">Scikit-learn</span></li>
+          <li><span>Data</span><span class="range">Pandas / NumPy</span></li>
+          <li><span>Viz</span><span class="range">Matplotlib / Seaborn</span></li>
+          <li><span>Persistence</span><span class="range">Pickle</span></li>
+          <li><span>Frontend</span><span class="range">HTML / CSS / Bootstrap</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

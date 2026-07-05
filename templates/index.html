@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}OptiCrop — Smart Crop Recommendation{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div class="container">
+    <div class="eyebrow">Soil &amp; Climate Report</div>
+    <h1>Tell us your field's readings.<br>We'll tell you what to grow.</h1>
+    <p class="lead">OptiCrop analyzes nitrogen, phosphorous, potassium, temperature, humidity, pH, and rainfall to recommend the crop best suited to your exact conditions — trained on 2,200+ field samples across 22 crops.</p>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="row g-4">
+
+    <div class="col-lg-7">
+      <div class="report-card">
+        <div class="report-card__header">
+          <span class="title">Field Input</span>
+          <span class="tag">7 PARAMETERS</span>
+        </div>
+        <div class="report-card__body">
+
+          {% if error %}
+          <div class="alert-optic">{{ error }}</div>
+          {% endif %}
+
+          <form method="POST" action="{{ url_for('predict') }}">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="reading-field">
+                  <label>Nitrogen (N) <span class="unit">kg/ha, 0&ndash;140</span></label>
+                  <input type="number" step="any" name="N" required value="{{ form_values.N if form_values else '' }}" placeholder="e.g. 90">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="reading-field">
+                  <label>Phosphorous (P) <span class="unit">kg/ha, 0&ndash;145</span></label>
+                  <input type="number" step="any" name="P" required value="{{ form_values.P if form_values else '' }}" placeholder="e.g. 42">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="reading-field">
+                  <label>Potassium (K) <span class="unit">kg/ha, 0&ndash;205</span></label>
+                  <input type="number" step="any" name="K" required value="{{ form_values.K if form_values else '' }}" placeholder="e.g. 43">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="reading-field">
+                  <label>Temperature <span class="unit">&deg;C, 0&ndash;50</span></label>
+                  <input type="number" step="any" name="temperature" required value="{{ form_values.temperature if form_values else '' }}" placeholder="e.g. 24.5">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="reading-field">
+                  <label>Humidity <span class="unit">%, 0&ndash;100</span></label>
+                  <input type="number" step="any" name="humidity" required value="{{ form_values.humidity if form_values else '' }}" placeholder="e.g. 82">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="reading-field">
+                  <label>Soil pH <span class="unit">0&ndash;14</span></label>
+                  <input type="number" step="any" name="ph" required value="{{ form_values.ph if form_values else '' }}" placeholder="e.g. 6.5">
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="reading-field">
+                  <label>Rainfall <span class="unit">mm, 0&ndash;300</span></label>
+                  <input type="number" step="any" name="rainfall" required value="{{ form_values.rainfall if form_values else '' }}" placeholder="e.g. 203">
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-optic">Get Crop Recommendation</button>
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="reference-panel">
+        <h3>Why these readings?</h3>
+        <ul>
+          <li><span>N-P-K</span><span class="range">soil nutrient balance</span></li>
+          <li><span>Temperature</span><span class="range">growth rate driver</span></li>
+          <li><span>Humidity</span><span class="range">disease &amp; transpiration</span></li>
+          <li><span>pH</span><span class="range">nutrient availability</span></li>
+          <li><span>Rainfall</span><span class="range">water requirement</span></li>
+        </ul>
+        <h3 class="mt-4">Model</h3>
+        <ul>
+          <li><span>Algorithm</span><span class="range">Random Forest</span></li>
+          <li><span>Test Accuracy</span><span class="range">99.5%</span></li>
+          <li><span>Crops covered</span><span class="range">22</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

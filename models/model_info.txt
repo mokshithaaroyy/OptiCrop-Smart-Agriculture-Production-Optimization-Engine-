@@ -1,0 +1,2 @@
+Selected Model: Random Forest
+Features: ['N', 'P', 'K', 'temperature', 'humidity', 'ph', 'rainfall']

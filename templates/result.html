@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}OptiCrop — Recommendation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="result-hero">
+        <div class="eyebrow">Recommended Crop</div>
+        <h1>{{ crop }}</h1>
+        {% if confidence %}
+        <div class="confidence">Model confidence: {{ confidence }}%</div>
+        {% endif %}
+      </div>
+
+      {% if note %}
+      <div class="note-box">
+        <strong>Field note:</strong> {{ note }}
+      </div>
+      {% endif %}
+
+      <div class="readback-grid">
+        <div class="readback-item"><div class="k">N</div><div class="v">{{ inputs.N }}</div></div>
+        <div class="readback-item"><div class="k">P</div><div class="v">{{ inputs.P }}</div></div>
+        <div class="readback-item"><div class="k">K</div><div class="v">{{ inputs.K }}</div></div>
+        <div class="readback-item"><div class="k">Temp &deg;C</div><div class="v">{{ inputs.temperature }}</div></div>
+        <div class="readback-item"><div class="k">Humidity %</div><div class="v">{{ inputs.humidity }}</div></div>
+        <div class="readback-item"><div class="k">pH</div><div class="v">{{ inputs.ph }}</div></div>
+        <div class="readback-item"><div class="k">Rain mm</div><div class="v">{{ inputs.rainfall }}</div></div>
+      </div>
+
+      <div class="text-center">
+        <a href="{{ url_for('home') }}" class="btn-outline-optic">Run Another Reading</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

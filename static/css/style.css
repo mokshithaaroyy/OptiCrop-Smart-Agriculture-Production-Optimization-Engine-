@@ -1,0 +1,365 @@
+/* ==========================================================================
+   OptiCrop — Design Tokens
+   Palette:  Soil #2E2A1F | Canopy #3F6B35 | Sprout #8FBC6A
+             Harvest #D8A93E | Paper #EEF1E4 | Ink #23261D
+   Display face: "Fraunces" (agrarian serif, warm & structural)
+   Body face:    "Inter"
+   Data face:    "IBM Plex Mono" (soil-reading numerals)
+   ========================================================================== */
+
+:root {
+  --soil: #2e2a1f;
+  --canopy: #3f6b35;
+  --canopy-dark: #2c4d26;
+  --sprout: #8fbc6a;
+  --harvest: #d8a93e;
+  --paper: #eef1e4;
+  --paper-raised: #ffffff;
+  --ink: #23261d;
+  --ink-soft: #5a5c4e;
+  --line: #d8dcc9;
+  --radius: 10px;
+  --shadow: 0 6px 20px rgba(46, 42, 31, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+  background-image:
+    linear-gradient(180deg, var(--soil) 0%, var(--soil) 0%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(63, 107, 53, 0.05) 0px,
+      rgba(63, 107, 53, 0.05) 1px,
+      transparent 1px,
+      transparent 34px
+    );
+}
+
+h1, h2, h3, .display {
+  font-family: "Fraunces", Georgia, serif;
+  color: var(--soil);
+  letter-spacing: -0.01em;
+}
+
+.mono, .field-readout, .badge-mono {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+}
+
+/* ---------- Top bar / furrow signature ---------- */
+.furrow-band {
+  height: 10px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--canopy) 0px,
+    var(--canopy) 26px,
+    var(--sprout) 26px,
+    var(--sprout) 30px
+  );
+}
+
+.navbar-optic {
+  background: var(--soil);
+  padding: 18px 0;
+}
+
+.navbar-optic .brand {
+  color: var(--paper);
+  font-family: "Fraunces", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-optic .brand .leaf {
+  color: var(--sprout);
+}
+
+.navbar-optic .nav-links a {
+  color: var(--paper);
+  opacity: 0.75;
+  text-decoration: none;
+  margin-left: 28px;
+  font-size: 0.95rem;
+  transition: opacity 0.15s ease;
+}
+
+.navbar-optic .nav-links a:hover { opacity: 1; color: var(--sprout); }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 64px 0 40px;
+}
+
+.hero .eyebrow {
+  color: var(--canopy);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: 2.75rem;
+  font-weight: 600;
+  max-width: 720px;
+  line-height: 1.1;
+}
+
+.hero p.lead {
+  color: var(--ink-soft);
+  max-width: 560px;
+  font-size: 1.08rem;
+  margin-top: 16px;
+}
+
+/* ---------- Card / form ---------- */
+.report-card {
+  background: var(--paper-raised);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.report-card__header {
+  background: var(--soil);
+  color: var(--paper);
+  padding: 20px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.report-card__header .title {
+  font-family: "Fraunces", serif;
+  font-size: 1.15rem;
+}
+
+.report-card__header .tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--sprout);
+  letter-spacing: 0.06em;
+}
+
+.report-card__body { padding: 28px; }
+
+.reading-field { margin-bottom: 20px; }
+
+.reading-field label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--soil);
+  margin-bottom: 6px;
+}
+
+.reading-field label .unit {
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--ink-soft);
+  font-weight: 400;
+  font-size: 0.75rem;
+}
+
+.reading-field input {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.98rem;
+  background: #fbfcf8;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.reading-field input:focus {
+  outline: none;
+  border-color: var(--canopy);
+  box-shadow: 0 0 0 3px rgba(63, 107, 53, 0.15);
+}
+
+.btn-optic {
+  background: var(--canopy);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 28px;
+  font-weight: 600;
+  font-size: 1rem;
+  width: 100%;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+
+.btn-optic:hover { background: var(--canopy-dark); }
+.btn-optic:active { transform: scale(0.99); }
+
+.btn-optic:focus-visible {
+  outline: 3px solid var(--harvest);
+  outline-offset: 2px;
+}
+
+/* ---------- Sidebar reference panel ---------- */
+.reference-panel {
+  background: var(--soil);
+  color: var(--paper);
+  border-radius: var(--radius);
+  padding: 28px;
+  height: 100%;
+}
+
+.reference-panel h3 {
+  color: var(--sprout);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+
+.reference-panel ul { list-style: none; padding: 0; margin: 0; }
+
+.reference-panel li {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(238, 241, 228, 0.12);
+  font-size: 0.88rem;
+}
+
+.reference-panel li:last-child { border-bottom: none; }
+.reference-panel li span.range { font-family: "IBM Plex Mono", monospace; color: var(--harvest); }
+
+/* ---------- Alert ---------- */
+.alert-optic {
+  background: #fbeee0;
+  border: 1px solid var(--harvest);
+  color: #7a4a10;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  font-size: 0.92rem;
+}
+
+/* ---------- Result page ---------- */
+.result-hero {
+  background: var(--canopy);
+  border-radius: var(--radius);
+  color: #fff;
+  padding: 48px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 2px,
+    transparent 2px,
+    transparent 22px
+  );
+}
+
+.result-hero .eyebrow {
+  color: var(--sprout);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  position: relative;
+}
+
+.result-hero h1 {
+  color: #fff;
+  font-size: 3rem;
+  margin: 10px 0 6px;
+  position: relative;
+}
+
+.result-hero .confidence {
+  font-family: "IBM Plex Mono", monospace;
+  color: rgba(255, 255, 255, 0.85);
+  position: relative;
+}
+
+.note-box {
+  background: var(--paper-raised);
+  border-left: 4px solid var(--harvest);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-top: 28px;
+  color: var(--ink-soft);
+}
+
+.readback-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.readback-item {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+}
+
+.readback-item .k {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.readback-item .v {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1.15rem;
+  color: var(--soil);
+  margin-top: 4px;
+}
+
+.btn-outline-optic {
+  display: inline-block;
+  border: 1.5px solid var(--canopy);
+  color: var(--canopy);
+  border-radius: 8px;
+  padding: 11px 22px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 28px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-outline-optic:hover { background: var(--canopy); color: #fff; }
+
+/* ---------- Footer ---------- */
+.footer-optic {
+  background: var(--soil);
+  color: rgba(238, 241, 228, 0.6);
+  padding: 32px 0;
+  margin-top: 60px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 767px) {
+  .hero h1 { font-size: 2.1rem; }
+  .result-hero h1 { font-size: 2.1rem; }
+}
